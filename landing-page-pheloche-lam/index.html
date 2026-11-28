@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Carapace ON | Ontario Turtle Conservation</title>
+    <meta name="description"
+        content="Sign up for updates, conservation efforts, and ways to help protect Ontario's native turtles.">
+
+    <!-- Font: Nunito from Google Fonts (https://fonts.google.com/specimen/Nunito) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- EmailJS library (https://www.emailjs.com). Setup is based on the in-class example. -->
+    <script src="https://cdn.emailjs.com/dist/email.min.js" defer></script>
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <header class="site-header">
+        <a class="brand" href="#top">
+            <img src="images/logo.png" alt="Project Carapace ON logo" class="brand-logo" width="62" height="36">
+            <span class="brand-name">PROJECT CARAPACE ON</span>
+        </a>
+    </header>
+
+    <main id="top">
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <img src="images/hero-turtle.jpg" alt="A painted turtle basking on a log in a green wetland"
+                class="hero-img">
+            <div class="hero-shade"></div>
+
+            <div class="hero-content">
+                <h1>Become part of<br>our mission today</h1>
+                <p>Stay connected with Carapace ON for conservation updates and ways to help protect Ontario's native
+                    turtles. Sign up today to get our free Turtle Road-Crossing Guide before nesting season begins.</p>
+
+                <form class="signup-form" novalidate>
+                    <!-- Hidden fields so the EmailJS template always has something to show -->
+                    <input type="hidden" name="subject" value="Project Carapace ON - Newsletter Sign Up">
+                    <input type="hidden" name="name" value="Newsletter Subscriber">
+                    <input type="hidden" name="message" value="Signed up for Project Carapace ON updates (hero form).">
+
+                    <label class="visually-hidden" for="email-hero">Email address</label>
+                    <input type="email" name="email" id="email-hero" placeholder="Enter your email" autocomplete="email"
+                        required>
+                    <button type="submit" class="btn">Get the Free Guide</button>
+                    <p class="form-status"></p>
+                </form>
+            </div>
+
+            <a class="scroll-cue" href="#impact">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9" />
+                </svg>
+            </a>
+        </section>
+
+        <!-- IMPACT SECTION -->
+        <section class="impact" id="impact">
+            <div class="container">
+                <h2>Our impact across Ontario</h2>
+
+                <div class="impact-grid">
+                    <article class="stat">
+                        <img class="stat-icon" src="images/heart-icon.png" alt="heart icon" width="42" height="42">
+                        <h3>1,885 Admissions Treated</h3>
+                        <p>1,885 injured turtles admitted across Ontario last season, primarily recovering from roadway
+                            vehicle strikes.</p>
+                    </article>
+
+                    <article class="stat">
+                        <img class="stat-icon" src="images/protect-icon.png" alt="protect icon" width="42" height="42">
+                        <h3>89% Mortality Reduction</h3>
+                        <p>Achieved an 89% drop in local road mortality following our latest 3.6km exclusion fencing
+                            pilot project.</p>
+                    </article>
+
+                    <article class="stat">
+                        <img class="stat-icon" src="images/location-icon.png" alt="location icon" width="42"
+                            height="42">
+                        <h3>140 Priority Zones Mapped</h3>
+                        <p>140 critical mortality hotspots mapped by our citizen science network to guide targeted
+                            safety advocacy.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- YOUR SUPPORT IN ACTION (slider) -->
+        <section class="support">
+            <div class="container">
+                <h2>Your Support in Action</h2>
+
+                <div class="cards" id="cards">
+                    <article class="card">
+                        <img src="images/turtle-1.jpg" alt="Frank, a snapping turtle">
+                        <h3>Frank the Snapping Turtle</h3>
+                        <p>Rescued after being injured near a roadside nesting site, Frank was treated and safely
+                            returned to his habitat.</p>
+                    </article>
+                    <article class="card">
+                        <img src="images/turtle-2.jpg" alt="Shelly, a painted turtle">
+                        <h3>Shelly the Painted Turtle</h3>
+                        <p>Found trapped in shoreline debris, Shelly was rehabilitated and released back into a
+                            protected area.</p>
+                    </article>
+                    <article class="card">
+                        <img src="images/turtle-3.jpg" alt="Leo, a Blanding's turtle">
+                        <h3>Leo the Blanding's Turtle</h3>
+                        <p>Relocated from a construction zone, Leo now lives in a safer, protected habitat.</p>
+                    </article>
+                    <article class="card">
+                        <img src="images/turtle-4.jpg" alt="Finn, a spotted turtle">
+                        <h3>Finn the Spotted Turtle</h3>
+                        <p>Finn now thrives in a protected fen after being rescued from a wetland development.</p>
+                    </article>
+                    <article class="card">
+                        <img src="images/turtle-5.jpg" alt="Gigi, a spotted turtle">
+                        <h3>Gigi the Spotted Turtle</h3>
+                        <p>Rescued from a construction site and moved to a protected sanctuary. Gigi now thrives in a
+                            quiet marsh.</p>
+                    </article>
+                    <article class="card">
+                        <img src="images/turtle-6.jpg" alt="Opal, a snapping turtle">
+                        <h3>Opal the Snapping Turtle</h3>
+                        <p>Found as a hatchling in a high-traffic lot. Raised in our nursery, Opal is now strong enough
+                            to survive on her own.</p>
+                    </article>
+                    <article class="card">
+                        <img src="images/turtle-7.jpg" alt="Oscar, a Blanding's turtle">
+                        <h3>Oscar the Blanding's Turtle</h3>
+                        <p>Safely guided across a busy highway by a volunteer. Oscar is now part of our long-term
+                            wetland
+                            monitoring program.</p>
+                    </article>
+                    <article class="card">
+                        <img src="images/turtle-8.jpg" alt="Dexter, a painted turtle">
+                        <h3>Dexter the Painted Turtle</h3>
+                        <p>Rehabilitated after being found near an industrial drain. Dexter was successfully released
+                            back
+                            into a thriving pond.</p>
+                    </article>
+                </div>
+
+                <!-- Slider bar: drag the gold handle or click the bar to move. -->
+                <div class="slider-track">
+                    <div class="slider-rail">
+                        <div class="slider-thumb"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ SECTION -->
+        <section class="faq">
+            <div class="container faq-inner">
+                <h2>FAQ</h2>
+
+                <div class="faq-item">
+                    <h3>
+                        <button class="faq-q">
+                            <span>What should I do if I find a turtle on the road?</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </button>
+                    </h3>
+                    <div class="faq-a">
+                        <div class="faq-a-inner">
+                            <p>If it is safe to do so, move the turtle across the road in the direction it was heading.
+                                Never take it back to where you came from, or it will just try to cross again. If it is
+                                injured, call your local wildlife rehabilitation centre.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <h3>
+                        <button class="faq-q">
+                            <span>How does the sighting report data get used?</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </button>
+                    </h3>
+                    <div class="faq-a">
+                        <div class="faq-a-inner">
+                            <p>Sightings are added to our citizen science map, which helps us identify road mortality
+                                hotspots and prioritize where to build fencing and crossing structures.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <h3>
+                        <button class="faq-q">
+                            <span>Can I volunteer or support Project Carapace ON locally?</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </button>
+                    </h3>
+                    <div class="faq-a">
+                        <div class="faq-a-inner">
+                            <p>Yes! Sign up for our updates and we will let you know about volunteer opportunities,
+                                roadside surveys, and community events happening near you.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOTTOM EMAIL SIGN-UP -->
+        <section class="join">
+            <div class="container">
+                <h2>Join thousands protecting Ontario's wetlands</h2>
+
+                <form class="signup-form" novalidate>
+                    <input type="hidden" name="subject" value="Project Carapace ON - Newsletter Sign Up">
+                    <input type="hidden" name="name" value="Newsletter Subscriber">
+                    <input type="hidden" name="message"
+                        value="Signed up for Project Carapace ON updates (bottom form).">
+
+                    <label class="visually-hidden" for="email-join">Email address</label>
+                    <input type="email" name="email" id="email-join" placeholder="Enter your email" autocomplete="email"
+                        required>
+                    <button type="submit" class="btn">Sign up free</button>
+                    <p class="form-status"></p>
+                </form>
+
+                <p class="fine-print">You agree to receive Project Carapace ON conservation updates.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <a class="footer-logo" href="#top">
+                <img src="images/logo.png" alt="Project Carapace ON logo" width="80" height="46">
+            </a>
+
+            <div class="footer-icons">
+                <a href="tel:+10000000000">
+                    <img src="images/phone-icon.png" alt="phone icon" width="26" height="26">
+                </a>
+                <a href="mailto:phelochel@gmail.com">
+                    <img src="images/email-icon.png" alt="email icon" width="26" height="26">
+                </a>
+                <span class="icon-divider"></span>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener">
+                    <img src="images/instagram-icon.png" alt="instagram icon" width="26" height="26">
+                </a>
+                <a href="https://www.tiktok.com/" target="_blank" rel="noopener">
+                    <img src="images/tiktok-icon.png" alt="tiktok icon" width="26" height="26">
+                </a>
+            </div>
+
+            <nav class="footer-links">
+                <a href="#">Terms of Service</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Sitemap</a>
+            </nav>
+
+            <p class="copyright">Copyright © 2026, Pheloche Lam</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

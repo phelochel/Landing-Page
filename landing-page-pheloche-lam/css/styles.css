@@ -1,0 +1,713 @@
+/* Stylesheet for Project Carapace ON landing page
+   Font: Nunito (Google Fonts) */
+
+/* Variables */
+:root {
+    --green: #063c01;
+    --cream: #f5f5dc;
+    --cream-dark: #ececcf;
+    --faq-bar: #d6d6bc;
+    --gold: #d4af37;
+    --teal: #1f6275;
+    --text: #1c1c14;
+
+    --nav-h: 70px;
+    --radius: 18px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-h);
+}
+
+body {
+    margin: 0;
+    font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--cream);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+.container {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 24px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* Top bar */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: var(--nav-h);
+    background: var(--green);
+    display: flex;
+    align-items: center;
+    padding-inline: max(24px, calc((100% - 1240px) / 2 + 24px));
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.brand-logo {
+    height: 38px;
+    width: auto;
+}
+
+.brand-name {
+    font-size: 1.6rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+}
+
+/* Hero (utilizes Copilot to help Hero fill the entirety of the initial screen, responsive!) */
+.hero {
+    position: relative;
+    height: calc(100vh - var(--nav-h));
+    /* fallback */
+    height: calc(100svh - var(--nav-h));
+    /* modern browsers: accounts for mobile browser bars */
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    color: #fff;
+}
+
+.hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 70% center;
+}
+
+/* Gradients added to increase reading visibility of text over the hero image */
+.hero-shade {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(6, 60, 1, 0.92) 0%, rgba(6, 60, 1, 0.64) 48%, rgba(6, 60, 1, 0.12) 82%),
+        linear-gradient(0deg, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0) 45%);
+}
+
+.hero-content {
+    position: relative;
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding: 0 24px 5vh;
+}
+
+.hero-content>* {
+    max-width: 560px;
+}
+
+.hero h1 {
+    font-size: clamp(2.4rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 24px;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    margin-bottom: 32px;
+}
+
+/* Scroll cue (I added this with Copilot's help. Since the Hero section is full-screen,
+this provides a visual hint for users to scroll down for more information.) */
+.scroll-cue {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 50%;
+    background: rgba(6, 60, 1, 0.72);
+    color: #fff;
+    text-decoration: none;
+    transform: translateX(-50%);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.scroll-cue svg {
+    width: 20px;
+    height: 20px;
+}
+
+.scroll-cue:hover {
+    background: var(--gold);
+    color: var(--green);
+}
+
+/* Sign up forms */
+.signup-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.signup-form input[type="email"] {
+    flex: 1 1 240px;
+    max-width: 300px;
+    height: 45px;
+    padding: 0 22px;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background: #fff;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+}
+
+.signup-form input[type="email"]::placeholder {
+    color: #8a8a92;
+}
+
+.signup-form input[type="email"].is-invalid {
+    border-color: #c0392b;
+}
+
+.btn {
+    height: 45px;
+    padding: 0 26px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--gold);
+    color: var(--green);
+    font: inherit;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+.form-status {
+    flex-basis: 100%;
+    min-height: 1.4em;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 0 !important;
+}
+
+.form-status[data-state="success"] {
+    color: #b9f0a0;
+}
+
+.form-status[data-state="error"] {
+    color: #ffb3a7;
+}
+
+/* Impact */
+.impact {
+    background: var(--cream);
+    padding: 56px 0 60px;
+}
+
+.impact h2 {
+    font-size: clamp(2rem, 3.6vw, 2.6rem);
+    font-weight: 800;
+    color: var(--green);
+    margin-bottom: 36px;
+}
+
+.impact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.stat-icon {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    margin-bottom: 18px;
+}
+
+.stat h3 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--teal);
+    line-height: 1.25;
+    margin-bottom: 10px;
+}
+
+.stat p {
+    max-width: 320px;
+    font-size: 1rem;
+}
+
+/* Support in action */
+.support {
+    background: var(--green);
+    color: var(--cream);
+    padding: 24px 0 40px;
+}
+
+.support h2 {
+    text-align: center;
+    font-size: clamp(1.7rem, 3vw, 2rem);
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.cards {
+    --gap: 12px;
+    --visible: 4;
+    display: flex;
+    gap: var(--gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    /* Firefox: hide native scrollbar */
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+}
+
+.cards::-webkit-scrollbar {
+    display: none;
+}
+
+/* Chrome/Safari */
+.cards.dragging {
+    scroll-snap-type: none;
+}
+
+.card {
+    flex: 0 0 calc((100% - (var(--visible) - 1) * var(--gap)) / var(--visible));
+    scroll-snap-align: start;
+    color: #fff;
+}
+
+.card img {
+    width: 100%;
+    aspect-ratio: 3 / 3.2;
+    object-fit: cover;
+    border-radius: var(--radius);
+    margin-bottom: 18px;
+    background: rgba(255, 255, 255, 0.08);
+    /* shows while images load */
+}
+
+.card h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    padding-inline: 10px;
+}
+
+.card p {
+    font-size: 1rem;
+    padding-inline: 10px;
+}
+
+.slider-track {
+    max-width: 614px;
+    margin: 28px auto 0;
+    padding: 8px;
+    background: var(--cream);
+    border-radius: 999px;
+    cursor: pointer;
+    touch-action: none;
+}
+
+.slider-rail {
+    position: relative;
+    height: 10px;
+}
+
+.slider-thumb {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 50%;
+    /* JS resizes this to match how much of the row is visible */
+    background: var(--gold);
+    border-radius: 999px;
+    cursor: grab;
+}
+
+.slider-thumb:active {
+    cursor: grabbing;
+}
+
+/* FAQ */
+.faq {
+    background: var(--cream);
+    padding: 44px 0 48px;
+}
+
+.faq h2 {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--teal);
+    margin-bottom: 16px;
+}
+
+.faq-item+.faq-item {
+    margin-top: 14px;
+}
+
+.faq-q {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 30px;
+    border: 0;
+    border-radius: 24px;
+    background: var(--faq-bar);
+    color: var(--text);
+    font: inherit;
+    font-size: 1.05rem;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.faq-q:hover {
+    background: #cfcfb2;
+}
+
+.faq-q svg {
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    transition: transform 0.3s ease;
+}
+
+.faq-item.open .faq-q svg {
+    transform: rotate(180deg);
+}
+
+/* The answer slides open by animating grid row height from 0fr to 1fr */
+.faq-a {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease;
+}
+
+.faq-a-inner {
+    overflow: hidden;
+}
+
+.faq-a-inner p {
+    padding: 16px 30px 6px;
+}
+
+.faq-item.open .faq-a {
+    grid-template-rows: 1fr;
+}
+
+/* Bottom email sign-up */
+.join {
+    background: var(--cream-dark);
+    padding: 64px 0 48px;
+    text-align: center;
+}
+
+.join h2 {
+    font-size: clamp(1.8rem, 3.8vw, 2.7rem);
+    font-weight: 800;
+    color: var(--green);
+    margin-bottom: 26px;
+}
+
+.join .signup-form {
+    justify-content: center;
+}
+
+.join .form-status[data-state="success"] {
+    color: #1d6b12;
+}
+
+.join .form-status[data-state="error"] {
+    color: #b3261e;
+}
+
+.fine-print {
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 4px;
+}
+
+/* Footer */
+.site-footer {
+    background: var(--green);
+    color: #fff;
+    padding: 36px 0;
+}
+
+.footer-inner {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    align-items: center;
+    gap: 40px;
+}
+
+.footer-logo img {
+    height: 46px;
+    width: auto;
+}
+
+.footer-icons {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.footer-icons a {
+    display: inline-flex;
+}
+
+.footer-icons img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+}
+
+.icon-divider {
+    width: 2px;
+    height: 36px;
+    background: #fff;
+    margin-inline: 2px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 54px;
+}
+
+.footer-links a {
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.copyright {
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+/* The responsive portion of the website */
+
+/* Tablet */
+@media (max-width: 1000px) {
+    .cards {
+        --visible: 2;
+    }
+
+    .impact-grid {
+        gap: 28px;
+    }
+
+    .stat h3 {
+        font-size: 1.35rem;
+    }
+
+    .footer-inner {
+        grid-template-columns: auto 1fr;
+        gap: 28px 24px;
+    }
+
+    .footer-icons {
+        justify-self: end;
+    }
+
+    .footer-links {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+        gap: 32px;
+        order: 3;
+    }
+
+    .copyright {
+        grid-column: 1 / -1;
+        order: 4;
+    }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+    :root {
+        --nav-h: 60px;
+    }
+
+    .brand-logo {
+        height: 32px;
+    }
+
+    .brand-name {
+        font-size: 1.15rem;
+    }
+
+    .hero {
+        min-height: 480px;
+        align-items: flex-end;
+    }
+
+    .hero-img {
+        object-position: 78% center;
+    }
+
+    .hero-shade {
+        background: linear-gradient(0deg, rgba(6, 60, 1, 0.94) 0%, rgba(6, 60, 1, 0.72) 48%, rgba(6, 60, 1, 0.18) 100%);
+    }
+
+    .hero-content {
+        padding-bottom: 96px;
+    }
+
+    .hero h1 {
+        margin-bottom: 14px;
+    }
+
+    .hero p {
+        font-size: 1rem;
+        margin-bottom: 22px;
+    }
+
+    /* Stack the email field and button full width */
+    .signup-form input[type="email"] {
+        flex: 1 1 100%;
+        max-width: none;
+    }
+
+    .signup-form .btn {
+        flex: 1 1 100%;
+    }
+
+    .impact {
+        padding: 40px 0;
+    }
+
+    .impact-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .stat p {
+        max-width: none;
+    }
+
+    .cards {
+        --visible: 1;
+        --gap: 14px;
+    }
+
+    .card {
+        flex-basis: 82%;
+    }
+
+    /* shows a peek of the next card */
+    .support h2 {
+        margin-bottom: 16px;
+    }
+
+    .faq-q {
+        padding: 14px 20px;
+        font-size: 1rem;
+    }
+
+    .faq-a-inner p {
+        padding-inline: 20px;
+    }
+
+    .join {
+        padding: 44px 0 36px;
+    }
+
+    .join .signup-form {
+        justify-content: stretch;
+    }
+
+    .footer-inner {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        gap: 22px;
+    }
+
+    .footer-icons {
+        justify-self: center;
+    }
+
+    .footer-links {
+        grid-column: auto;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .copyright {
+        grid-column: auto;
+        white-space: normal;
+    }
+}
